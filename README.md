@@ -91,3 +91,18 @@ Run `mvn clean test` for the included Product/User CRUD integration tests (H2) a
 | Gateway | 8080 | same four /api/... paths |
 
 See docs/Project_Documentation.pdf (submission-ready template), docs/PROJECT_DOCUMENTATION.md, docs/architecture.png, docs/SCREENSHOT_CHECKLIST.md, and docs/VIVA_QUESTIONS.md. Full submission screenshots must be captured from your actual running project.
+<img width="1431" height="891" alt="14_Confirmed_Order" src="https://github.com/user-attachments/assets/3a4c6049-576f-4ffc-bfac-b721e24e9456" />
+<img width="1435" height="889" alt="12_Place_Order" src="https://github.com/user-attachments/assets/e0871e79-6811-4d1c-b0e1-914647618f5e" />
+<img width="1430" height="894" alt="10_Verify_Deleted" src="https://github.com/user-attachments/assets/d1e8719f-e0cb-4afe-a953-d7999821343c" />
+<img width="1438" height="895" alt="09_Delete_Product" src="https://github.com/user-attachments/assets/7e9ec869-46fd-4a4d-956d-728cee499e6b" />
+<img width="1436" height="876" alt="08_Price_Validation" src="https://github.com/user-attachments/assets/b751034b-bdef-430e-bd33-683dde42270b" />
+<img width="1425" height="890" alt="06_Get_Product" src="https://github.com/user-attachments/assets/611f2d7e-2ed2-4389-b39e-c3bec969a386" />
+<img width="1424" height="890" alt="04_Create_Product" src="https://github.com/user-attachments/assets/a6b9e044-b760-4288-b5c5-0023aaa8fec9" />
+<img width="1425" height="853" alt="03_MySQL_Database" src="https://github.com/user-attachments/assets/7526c9fb-062b-4010-9a18-65ad6770ab03" />
+<img width="1417" height="842" alt="01_Docker_Deployment" src="https://github.com/user-attachments/assets/c3fded12-8f30-4e22-8fc9-43e56b51f49b" />
+<img width="1440" height="900" alt="	16_Failed_Order" src="https://github.com/user-attachments/assets/452550f3-81a8-48a6-a0fe-0515960d4b6f" />
+<img width="1440" height="900" alt="	15_Failed_Payment" src="https://github.com/user-attachments/assets/6f15fc3c-3447-43f3-926c-8394122e8fe2" />
+<img width="1440" height="900" alt="	13_Successful_Payment" src="https://github.com/user-attachments/assets/2a0efeb9-41f8-40b1-a3a1-b54f96fd8a45" />
+<img width="1436" height="900" alt="	11_User_Registration" src="https://github.com/user-attachments/assets/a80028b3-bc05-42d9-8602-5efe370e17ae" />
+<img width="1429" height="889" alt="	07_Update_Product" src="https://github.com/user-attachments/assets/df3f2431-70e9-4a1c-9b63-7a342a9296df" />
+<img width="1427" height="871" alt="	05_List_Products" src="https://github.com/user-attachments/assets/4d769fb2-078a-4bd8-9194-ab5fa6afebfd" />
