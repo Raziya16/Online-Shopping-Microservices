@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Demo Shopper",
+      "email": "demo-{{$timestamp}}@example.test",
+      "phone": "9000000000",
+      "address": "Test City"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      if(pm.response.code === 201) pm.collectionVariables.set('userId', pm.response.json().id);
+    language: text/javascript
+order: 1000

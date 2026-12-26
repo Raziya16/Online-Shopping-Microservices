@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/orders/{{failedOrderId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Payment failed order', () => pm.expect(pm.response.json().status).to.eql('PAYMENT_FAILED'));
+    language: text/javascript
+order: 10000

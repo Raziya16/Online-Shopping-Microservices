@@ -1,0 +1,36 @@
+digraph shopping {
+ graph [rankdir=TB, bgcolor="#f5f8fc", pad=0.4, nodesep=0.44, ranksep=0.75, fontname="Helvetica", label="ONLINE SHOPPING • MICROSERVICES ARCHITECTURE", labelloc=t, fontsize=22, fontcolor="#17264b"];
+ node [shape=box, style="rounded,filled", color="#284578", fillcolor="#ffffff", fontname="Helvetica", fontsize=13, margin="0.16,0.13", penwidth=1.4];
+ edge [color="#42618e", fontname="Helvetica", fontsize=10, penwidth=1.5, arrowsize=0.75];
+ client [label="Postman / REST Client", fillcolor="#dff2fa"];
+ gateway [label="API Gateway
+:8080  •  lb:// routes", fillcolor="#dbe7ff"];
+ registry [label="Eureka Discovery
+:8761  •  registry", fillcolor="#fcead1"];
+ product [label="Product Service
+:8081  •  catalogue"];
+ users [label="User Service
+:8082  •  profiles"];
+ orders [label="Order Service
+:8083  •  orders"];
+ payment [label="Payment Service
+:8084  •  simulation"];
+ p_db [shape=cylinder, label="productdb", fillcolor="#ddf3e8"];
+ u_db [shape=cylinder, label="userdb", fillcolor="#ddf3e8"];
+ o_db [shape=cylinder, label="orderdb", fillcolor="#ddf3e8"];
+ pay_db [shape=cylinder, label="paymentdb", fillcolor="#ddf3e8"];
+ {rank=same; gateway; registry;}
+ {rank=same; product; users; orders; payment;}
+ {rank=same; p_db; u_db; o_db; pay_db;}
+ client -> gateway [label=" HTTP / JSON"];
+ gateway -> registry [style=dashed, label=" service lookup", color="#b67729"];
+ gateway -> product; gateway -> users; gateway -> orders; gateway -> payment;
+ product -> p_db [label=" JPA"]; users -> u_db; orders -> o_db; payment -> pay_db;
+ product -> registry [style=dashed, constraint=false, color="#b67729", label="register"];
+ users -> registry [style=dashed, constraint=false, color="#b67729"];
+ orders -> registry [style=dashed, constraint=false, color="#b67729"];
+ payment -> registry [style=dashed, constraint=false, color="#b67729"];
+ orders -> product [label="REST: product", constraint=false, color="#257a57"];
+ orders -> users [label="REST: user", constraint=false, color="#257a57"];
+ payment -> orders [label="REST: read / update", constraint=false, color="#257a57"];
+}

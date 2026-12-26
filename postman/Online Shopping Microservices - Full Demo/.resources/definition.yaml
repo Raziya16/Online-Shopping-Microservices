@@ -1,0 +1,13 @@
+$kind: collection
+description: Run folders in order. Capture actual screenshots. Change baseUrl to a direct service port when testing a standalone service.
+variables:
+  baseUrl: http://localhost:8080
+  productId: ""
+  userId: ""
+  orderId: ""
+  paymentId: ""
+  failedOrderId: ""
+  failedPaymentId: ""
+  cancelOrderId: ""
+  deleteProductId: ""
+  deleteUserId: ""

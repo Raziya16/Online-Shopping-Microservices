@@ -1,0 +1,118 @@
+name: online-shopping
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: "local-classroom-root"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/docker-init-user.sql:/docker-entrypoint-initdb.d/02-user.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u shopping_app -pshopping-local-demo -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+  discovery-server:
+    build:
+      context: .
+      args: { SERVICE: discovery-server }
+    ports: ["8761:8761"]
+
+  product-service:
+    build:
+      context: .
+      args: { SERVICE: product-service }
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: shopping_app
+      DB_PASSWORD: "shopping-local-demo"
+      EUREKA_ENABLED: "true"
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_HOSTNAME: product-service
+
+    ports: ["8081:8081"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  user-service:
+    build:
+      context: .
+      args: { SERVICE: user-service }
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: shopping_app
+      DB_PASSWORD: "shopping-local-demo"
+      EUREKA_ENABLED: "true"
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_HOSTNAME: user-service
+
+    ports: ["8082:8082"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  order-service:
+    build:
+      context: .
+      args: { SERVICE: order-service }
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: shopping_app
+      DB_PASSWORD: "shopping-local-demo"
+      EUREKA_ENABLED: "true"
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_HOSTNAME: order-service
+      USER_SERVICE_URL: http://user-service:8082
+      PRODUCT_SERVICE_URL: http://product-service:8081
+
+    ports: ["8083:8083"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  payment-service:
+    build:
+      context: .
+      args: { SERVICE: payment-service }
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: shopping_app
+      DB_PASSWORD: "shopping-local-demo"
+      EUREKA_ENABLED: "true"
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_HOSTNAME: payment-service
+      ORDER_SERVICE_URL: http://order-service:8083
+
+    ports: ["8084:8084"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  api-gateway:
+    build:
+      context: .
+      args: { SERVICE: api-gateway }
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      EUREKA_HOSTNAME: api-gateway
+    ports: ["8080:8080"]
+    depends_on:
+      discovery-server:
+        condition: service_started
+volumes:
+  mysql-data:

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/payments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "orderId": {{failedOrderId}},
+      "approved": false
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      if(pm.response.code === 201) pm.collectionVariables.set('failedPaymentId', pm.response.json().id);
+      pm.test('Payment failed', () => pm.expect(pm.response.json().status).to.eql('FAILED'));
+    language: text/javascript
+order: 9000

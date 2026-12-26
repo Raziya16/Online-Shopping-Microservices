@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Laptop",
+      "description": "Dell Inspiron Laptop",
+      "price": -1,
+      "quantity": 10
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 400', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 5000

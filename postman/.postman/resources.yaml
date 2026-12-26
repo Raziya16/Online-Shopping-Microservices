@@ -1,0 +1,8 @@
+# Use this workspace to collaborate
+workspace:
+  id: fb5907d6-26c4-4302-8c6e-0f3c67bc4800
+
+localResources:
+  collections:
+    - ../Online Shopping Microservices - Full Demo
+    - ../Product Service - Stage 1
